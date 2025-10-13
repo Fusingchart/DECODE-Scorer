@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTC Game Tools - ftcgame.org</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <h1>FTC Game Tools</h1>
+                    <span class="domain">ftcgame.org</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="scorer/index.html" class="nav-link">Match Scorer</a>
+                <a href="timer/index.html" class="nav-link">FTC Timer</a>
+                <a href="#" class="nav-link disabled">Simulator</a>
+                <a href="#" class="nav-link disabled">Resources</a>
+                <a href="#" class="nav-link disabled">About</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    FTC Game Tools
+                    <span class="hero-subtitle">for DECODE</span>
+                </h1>
+                <p class="hero-description">
+                    Comprehensive tools and resources for FIRST Tech Challenge teams competing in DECODE. 
+                    From match scoring to strategy planning, we've got everything you need to succeed.
+                </p>
+                <div class="hero-buttons">
+                    <a href="scorer/index.html" class="btn btn-primary btn-large">
+                        <span class="btn-icon">🏆</span>
+                        Match Scorer
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-large">
+                        <span class="btn-icon">📋</span>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="card-header">
+                        <div class="alliance-indicator red">🔴</div>
+                        <div class="vs-text">VS</div>
+                        <div class="alliance-indicator blue">🔵</div>
+                    </div>
+                    <div class="card-scores">
+                        <div class="score red-score">24</div>
+                        <div class="score blue-score">18</div>
+                    </div>
+                    <div class="card-period">AUTO + TELEOP</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Available Tools</h2>
+            <div class="features-grid">
+                <!-- Match Scorer -->
+                <div class="feature-card active">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Match Scorer</h3>
+                    <p>Complete match scoring system for DECODE with dual alliance tracking, real-time score updates, and automatic winner detection.</p>
+                    <div class="feature-status">
+                        <span class="status-badge available">Available</span>
+                    </div>
+                    <a href="scorer/index.html" class="btn btn-primary">Open Scorer</a>
+                </div>
+
+                <!-- FTC Timer -->
+                <div class="feature-card active">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>FTC Timer</h3>
+                    <p>Run official-length phases: Auto (0:30), Driver (2:00), and Endgame (0:20) with continue controls.</p>
+                    <div class="feature-status">
+                        <span class="status-badge available">Available</span>
+                    </div>
+                    <a href="timer/index.html" class="btn btn-primary">Open Timer</a>
+                </div>
+
+                <!-- Visitor Analytics -->
+                <div class="feature-card visitor-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Site Insights</h3>
+                    <p>Monitor how many unique visitors have accessed ftcgame.org.</p>
+                    <div class="visitor-metric">
+                        <span class="metric-label">Total Visitors</span>
+                        <span class="metric-value" id="total-visitor-count">--</span>
+                    </div>
+                    <div class="metric-status" id="visitor-count-status">Fetching latest data…</div>
+                </div>
+
+                <!-- Simulator -->
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Strategy Simulator</h3>
+                    <p>Test different strategies and see how they would score in various match scenarios. Coming soon!</p>
+                    <div class="feature-status">
+                        <span class="status-badge coming-soon">Coming Soon</span>
+                    </div>
+                    <button class="btn btn-secondary" disabled>Coming Soon</button>
+                </div>
+
+                <!-- Resources -->
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Game Resources</h3>
+                    <p>Official game manual, scoring guides, strategy tips, and team resources for DECODE.</p>
+                    <div class="feature-status">
+                        <span class="status-badge coming-soon">Coming Soon</span>
+                    </div>
+                    <button class="btn btn-secondary" disabled>Coming Soon</button>
+                </div>
+
+                <!-- Analytics -->
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Match Analytics</h3>
+                    <p>Analyze match data, track team performance, and identify improvement opportunities.</p>
+                    <div class="feature-status">
+                        <span class="status-badge coming-soon">Coming Soon</span>
+                    </div>
+                    <button class="btn btn-secondary" disabled>Coming Soon</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start Section -->
+    <section class="quick-start">
+        <div class="container">
+            <div class="quick-start-content">
+                <div class="quick-start-text">
+                    <h2>Get Started with Match Scoring</h2>
+                    <p>Ready to score your first DECODE match? Our intuitive match scorer makes it easy to track both alliances and determine the winner.</p>
+                    <ul class="quick-start-list">
+                        <li>✅ Enter team numbers for both alliances</li>
+                        <li>✅ Score AUTO and TELEOP periods</li>
+                        <li>✅ Real-time score updates and winner detection</li>
+                        <li>✅ Save and export match data</li>
+                        <li>✅ Track match history and statistics</li>
+                    </ul>
+                    <a href="scorer/index.html" class="btn btn-primary btn-large">
+                        Start Scoring Now
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+                <div class="quick-start-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="mockup-header">
+                                <div class="mockup-alliance red">🔴 RED</div>
+                                <div class="mockup-vs">VS</div>
+                                <div class="mockup-alliance blue">🔵 BLUE</div>
+                            </div>
+                            <div class="mockup-scores">
+                                <div class="mockup-score">AUTO: 12</div>
+                                <div class="mockup-score">TELEOP: 15</div>
+                                <div class="mockup-total">TOTAL: 27</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FTC Game Tools</h4>
+                    <p>Comprehensive tools for FIRST Tech Challenge teams competing in DECODE.</p>
+                    <div class="footer-domain">ftcgame.org</div>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="scorer/index.html">Match Scorer</a></li>
+                        <li><a href="timer/index.html">FTC Timer</a></li>
+                        <li><a href="#" class="disabled">Simulator</a></li>
+                        <li><a href="#" class="disabled">Resources</a></li>
+                        <li><a href="#" class="disabled">Analytics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#" class="disabled">Documentation</a></li>
+                        <li><a href="#" class="disabled">Help Center</a></li>
+                        <li><a href="#" class="disabled">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <p>Built for the FTC community by <strong>Quality Control 21229</strong></p>
+                    <p>A highly accomplished FIRST Tech Challenge robotics team based in Bellevue, WA.</p>
+                    <ul style="list-style: none; margin: 10px 0;">
+                        <li>- World Champion</li>
+                        <li>- Two-time FIRST World Innovate Award winner</li>
+                        <li>- Excellence in robot design, programming, and strategy</li>
+                        <li>- Committed to STEM education through community workshops</li>
+                        <li>- Providing mentorship for aspiring young engineers</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FTC Game Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
