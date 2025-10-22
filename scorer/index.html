@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTC DECODE Match Scorer - ftcgame.org</title>
+    <link rel="stylesheet" href="scorer-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../index.html">
+                    <h1>FTC Game Tools</h1>
+                    <span class="domain">ftcgame.org</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="index.html" class="nav-link active">Match Scorer</a>
+                <a href="#" class="nav-link disabled">Simulator</a>
+                <a href="#" class="nav-link disabled">Resources</a>
+                <a href="#" class="nav-link disabled">About</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <h1>FTC DECODE Match Scorer</h1>
+                <p>FIRST Tech Challenge - DECODE Game</p>
+            </div>
+            <div class="match-info">
+                <div class="match-input">
+                    <label for="matchNumber">Match Number:</label>
+                    <input type="number" id="matchNumber" placeholder="e.g., 1">
+                </div>
+                <div class="match-input">
+                    <label for="eventType">Event Type:</label>
+                    <select id="eventType">
+                        <option value="other">All Other Events</option>
+                        <option value="regional">Regional Championships</option>
+                        <option value="championship">FIRST Championship</option>
+                    </select>
+                </div>
+                <div class="match-input">
+                    <label for="scoringMode">Scoring Mode:</label>
+                    <select id="scoringMode">
+                        <option value="both">Both Alliances</option>
+                        <option value="red-only">Red Alliance Only</option>
+                        <option value="blue-only">Blue Alliance Only</option>
+                    </select>
+                </div>
+                <div class="match-input">
+                    <label for="redTeams">Red Alliance Teams:</label>
+                    <input type="text" id="redTeams" placeholder="e.g., 12345, 67890">
+                </div>
+                <div class="match-input">
+                    <label for="blueTeams">Blue Alliance Teams:</label>
+                    <input type="text" id="blueTeams" placeholder="e.g., 11111, 22222">
+                </div>
+            </div>
+        </header>
+
+        <!-- Alliance Comparison Header -->
+        <div class="alliance-header">
+            <div class="alliance red-alliance">
+                <h2>🔴 RED ALLIANCE</h2>
+                <div class="alliance-teams" id="redAllianceTeams">Teams: -</div>
+            </div>
+            <div class="vs-section">
+                <h1>VS</h1>
+            </div>
+            <div class="alliance blue-alliance">
+                <h2>🔵 BLUE ALLIANCE</h2>
+                <div class="alliance-teams" id="blueAllianceTeams">Teams: -</div>
+            </div>
+        </div>
+
+        <div class="scoring-container">
+            <!-- AUTO Period -->
+            <section class="period-section auto-period">
+                <h2>AUTO Period</h2>
+                <div class="period-scoring-grid">
+                    <!-- Red Alliance AUTO -->
+                    <div class="alliance-section red-alliance">
+                        <h3>🔴 RED ALLIANCE</h3>
+                        <div class="scoring-categories">
+                            <div class="scoring-category">
+                                <h4>LEAVE</h4>
+                                <div class="scoring-item">
+                                    <label>Robots Left Starting Position (0-2)</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="leave" data-period="auto" data-alliance="red" data-points="3">-</button>
+                                        <span class="count" id="red-auto-leave-count">0</span>
+                                        <button class="counter-btn plus" data-action="leave" data-period="auto" data-alliance="red" data-points="3">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scoring-category">
+                                <h4>ARTIFACT</h4>
+                                <div class="scoring-item">
+                                    <label>Classified Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="classified" data-period="auto" data-alliance="red" data-points="3">-</button>
+                                        <span class="count" id="red-auto-classified-count">0</span>
+                                        <button class="counter-btn plus" data-action="classified" data-period="auto" data-alliance="red" data-points="3">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Overflow Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="overflow" data-period="auto" data-alliance="red" data-points="1">-</button>
+                                        <span class="count" id="red-auto-overflow-count">0</span>
+                                        <button class="counter-btn plus" data-action="overflow" data-period="auto" data-alliance="red" data-points="1">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scoring-category">
+                                <h4>PATTERN</h4>
+                                <div class="scoring-item">
+                                    <label>Classified Artifact Matches (AUTO)</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="pattern-classified" data-period="auto" data-alliance="red" data-points="2">-</button>
+                                        <span class="count" id="red-auto-pattern-classified-count">0</span>
+                                        <button class="counter-btn plus" data-action="pattern-classified" data-period="auto" data-alliance="red" data-points="2">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Motif</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="motif" data-period="auto" data-alliance="red" data-points="2">-</button>
+                                        <span class="count" id="red-auto-motif-count">0</span>
+                                        <button class="counter-btn plus" data-action="motif" data-period="auto" data-alliance="red" data-points="2">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blue Alliance AUTO -->
+                    <div class="alliance-section blue-alliance">
+                        <h3>🔵 BLUE ALLIANCE</h3>
+                        <div class="scoring-categories">
+                            <div class="scoring-category">
+                                <h4>LEAVE</h4>
+                                <div class="scoring-item">
+                                    <label>Robots Left Starting Position (0-2)</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="leave" data-period="auto" data-alliance="blue" data-points="3">-</button>
+                                        <span class="count" id="blue-auto-leave-count">0</span>
+                                        <button class="counter-btn plus" data-action="leave" data-period="auto" data-alliance="blue" data-points="3">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scoring-category">
+                                <h4>ARTIFACT</h4>
+                                <div class="scoring-item">
+                                    <label>Classified Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="classified" data-period="auto" data-alliance="blue" data-points="3">-</button>
+                                        <span class="count" id="blue-auto-classified-count">0</span>
+                                        <button class="counter-btn plus" data-action="classified" data-period="auto" data-alliance="blue" data-points="3">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Overflow Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="overflow" data-period="auto" data-alliance="blue" data-points="1">-</button>
+                                        <span class="count" id="blue-auto-overflow-count">0</span>
+                                        <button class="counter-btn plus" data-action="overflow" data-period="auto" data-alliance="blue" data-points="1">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scoring-category">
+                                <h4>PATTERN</h4>
+                                <div class="scoring-item">
+                                    <label>Classified Artifact Matches (AUTO)</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="pattern-classified" data-period="auto" data-alliance="blue" data-points="2">-</button>
+                                        <span class="count" id="blue-auto-pattern-classified-count">0</span>
+                                        <button class="counter-btn plus" data-action="pattern-classified" data-period="auto" data-alliance="blue" data-points="2">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Motif</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="motif" data-period="auto" data-alliance="blue" data-points="2">-</button>
+                                        <span class="count" id="blue-auto-motif-count">0</span>
+                                        <button class="counter-btn plus" data-action="motif" data-period="auto" data-alliance="blue" data-points="2">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TELEOP Period -->
+            <section class="period-section teleop-period">
+                <h2>TELEOP Period</h2>
+                <div class="period-scoring-grid">
+                    <!-- Red Alliance TELEOP -->
+                    <div class="alliance-section red-alliance">
+                        <h3>🔴 RED ALLIANCE</h3>
+                        <div class="scoring-categories">
+                            <div class="scoring-category">
+                                <h4>ARTIFACT</h4>
+                                <div class="scoring-item">
+                                    <label>Classified Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="classified" data-period="teleop" data-alliance="red" data-points="3">-</button>
+                                        <span class="count" id="red-teleop-classified-count">0</span>
+                                        <button class="counter-btn plus" data-action="classified" data-period="teleop" data-alliance="red" data-points="3">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Overflow Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="overflow" data-period="teleop" data-alliance="red" data-points="1">-</button>
+                                        <span class="count" id="red-teleop-overflow-count">0</span>
+                                        <button class="counter-btn plus" data-action="overflow" data-period="teleop" data-alliance="red" data-points="1">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Depot Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="depot" data-period="teleop" data-alliance="red" data-points="1">-</button>
+                                        <span class="count" id="red-teleop-depot-count">0</span>
+                                        <button class="counter-btn plus" data-action="depot" data-period="teleop" data-alliance="red" data-points="1">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scoring-category">
+                                <h4>PATTERN</h4>
+                                <div class="scoring-item">
+                                    <label>Classified Artifact Matches (TELEOP)</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="pattern-classified" data-period="teleop" data-alliance="red" data-points="2">-</button>
+                                        <span class="count" id="red-teleop-pattern-classified-count">0</span>
+                                        <button class="counter-btn plus" data-action="pattern-classified" data-period="teleop" data-alliance="red" data-points="2">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Motif</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="motif" data-period="teleop" data-alliance="red" data-points="2">-</button>
+                                        <span class="count" id="red-teleop-motif-count">0</span>
+                                        <button class="counter-btn plus" data-action="motif" data-period="teleop" data-alliance="red" data-points="2">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scoring-category">
+                                <h4>BASE</h4>
+                                <div class="scoring-item">
+                                    <label>Partially Returned to BASE</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="base-partial" data-period="teleop" data-alliance="red" data-points="5">-</button>
+                                        <span class="count" id="red-teleop-base-partial-count">0</span>
+                                        <button class="counter-btn plus" data-action="base-partial" data-period="teleop" data-alliance="red" data-points="5">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Fully Returned to BASE</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="base-full" data-period="teleop" data-alliance="red" data-points="10">-</button>
+                                        <span class="count" id="red-teleop-base-full-count">0</span>
+                                        <button class="counter-btn plus" data-action="base-full" data-period="teleop" data-alliance="red" data-points="10">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>
+                                        <input type="checkbox" id="red-base-bonus-checkbox" data-action="base-bonus" data-period="teleop" data-alliance="red">
+                                        2 Robots Fully Returned (Bonus)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blue Alliance TELEOP -->
+                    <div class="alliance-section blue-alliance">
+                        <h3>🔵 BLUE ALLIANCE</h3>
+                        <div class="scoring-categories">
+                            <div class="scoring-category">
+                                <h4>ARTIFACT</h4>
+                                <div class="scoring-item">
+                                    <label>Classified Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="classified" data-period="teleop" data-alliance="blue" data-points="3">-</button>
+                                        <span class="count" id="blue-teleop-classified-count">0</span>
+                                        <button class="counter-btn plus" data-action="classified" data-period="teleop" data-alliance="blue" data-points="3">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Overflow Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="overflow" data-period="teleop" data-alliance="blue" data-points="1">-</button>
+                                        <span class="count" id="blue-teleop-overflow-count">0</span>
+                                        <button class="counter-btn plus" data-action="overflow" data-period="teleop" data-alliance="blue" data-points="1">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Depot Artifacts</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="depot" data-period="teleop" data-alliance="blue" data-points="1">-</button>
+                                        <span class="count" id="blue-teleop-depot-count">0</span>
+                                        <button class="counter-btn plus" data-action="depot" data-period="teleop" data-alliance="blue" data-points="1">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scoring-category">
+                                <h4>PATTERN</h4>
+                                <div class="scoring-item">
+                                    <label>Classified Artifact Matches (TELEOP)</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="pattern-classified" data-period="teleop" data-alliance="blue" data-points="2">-</button>
+                                        <span class="count" id="blue-teleop-pattern-classified-count">0</span>
+                                        <button class="counter-btn plus" data-action="pattern-classified" data-period="teleop" data-alliance="blue" data-points="2">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Motif</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="motif" data-period="teleop" data-alliance="blue" data-points="2">-</button>
+                                        <span class="count" id="blue-teleop-motif-count">0</span>
+                                        <button class="counter-btn plus" data-action="motif" data-period="teleop" data-alliance="blue" data-points="2">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scoring-category">
+                                <h4>BASE</h4>
+                                <div class="scoring-item">
+                                    <label>Partially Returned to BASE</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="base-partial" data-period="teleop" data-alliance="blue" data-points="5">-</button>
+                                        <span class="count" id="blue-teleop-base-partial-count">0</span>
+                                        <button class="counter-btn plus" data-action="base-partial" data-period="teleop" data-alliance="blue" data-points="5">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>Fully Returned to BASE</label>
+                                    <div class="counter">
+                                        <button class="counter-btn minus" data-action="base-full" data-period="teleop" data-alliance="blue" data-points="10">-</button>
+                                        <span class="count" id="blue-teleop-base-full-count">0</span>
+                                        <button class="counter-btn plus" data-action="base-full" data-period="teleop" data-alliance="blue" data-points="10">+</button>
+                                    </div>
+                                </div>
+                                <div class="scoring-item">
+                                    <label>
+                                        <input type="checkbox" id="blue-base-bonus-checkbox" data-action="base-bonus" data-period="teleop" data-alliance="blue">
+                                        2 Robots Fully Returned (Bonus)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Score Summary -->
+        <section class="score-summary">
+            <div class="alliance-scores">
+                <!-- Red Alliance Scores -->
+                <div class="alliance-score-section red-alliance">
+                    <h3>🔴 RED ALLIANCE SCORES</h3>
+                    <div class="score-display">
+                        <div class="score-item">
+                            <h4>AUTO</h4>
+                            <span class="score-value" id="red-auto-score">0</span>
+                        </div>
+                        <div class="score-item">
+                            <h4>TELEOP</h4>
+                            <span class="score-value" id="red-teleop-score">0</span>
+                        </div>
+                        <div class="score-item total">
+                            <h4>TOTAL</h4>
+                            <span class="score-value" id="red-total-score">0</span>
+                        </div>
+                    </div>
+                    <div class="ranking-points">
+                        <h4>Ranking Points</h4>
+                        <div class="rp-grid">
+                            <div class="rp-item">
+                                <label>Movement</label>
+                                <span class="rp-value" id="red-movement-rp">0</span>
+                            </div>
+                            <div class="rp-item">
+                                <label>Goal</label>
+                                <span class="rp-value" id="red-goal-rp">0</span>
+                            </div>
+                            <div class="rp-item">
+                                <label>Pattern</label>
+                                <span class="rp-value" id="red-pattern-rp">0</span>
+                            </div>
+                            <div class="rp-item">
+                                <label>Win/Tie</label>
+                                <span class="rp-value" id="red-win-rp">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blue Alliance Scores -->
+                <div class="alliance-score-section blue-alliance">
+                    <h3>🔵 BLUE ALLIANCE SCORES</h3>
+                    <div class="score-display">
+                        <div class="score-item">
+                            <h4>AUTO</h4>
+                            <span class="score-value" id="blue-auto-score">0</span>
+                        </div>
+                        <div class="score-item">
+                            <h4>TELEOP</h4>
+                            <span class="score-value" id="blue-teleop-score">0</span>
+                        </div>
+                        <div class="score-item total">
+                            <h4>TOTAL</h4>
+                            <span class="score-value" id="blue-total-score">0</span>
+                        </div>
+                    </div>
+                    <div class="ranking-points">
+                        <h4>Ranking Points</h4>
+                        <div class="rp-grid">
+                            <div class="rp-item">
+                                <label>Movement</label>
+                                <span class="rp-value" id="blue-movement-rp">0</span>
+                            </div>
+                            <div class="rp-item">
+                                <label>Goal</label>
+                                <span class="rp-value" id="blue-goal-rp">0</span>
+                            </div>
+                            <div class="rp-item">
+                                <label>Pattern</label>
+                                <span class="rp-value" id="blue-pattern-rp">0</span>
+                            </div>
+                            <div class="rp-item">
+                                <label>Win/Tie</label>
+                                <span class="rp-value" id="blue-win-rp">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Match Result -->
+            <div class="match-result">
+                <h3>MATCH RESULT</h3>
+                <div class="result-display" id="match-result">
+                    <div class="winner" id="winner-display">Enter scores to see result</div>
+                </div>
+                <div class="rp-thresholds">
+                    <h4>RP Thresholds</h4>
+                    <div class="threshold-grid">
+                        <div class="threshold-item">
+                            <label>Movement RP</label>
+                            <span id="movement-threshold">Threshold: 16</span>
+                        </div>
+                        <div class="threshold-item">
+                            <label>Goal RP</label>
+                            <span id="goal-threshold">Threshold: 36</span>
+                        </div>
+                        <div class="threshold-item">
+                            <label>Pattern RP</label>
+                            <span id="pattern-threshold">Threshold: 18</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Match Controls -->
+        <section class="match-controls">
+            <button id="reset-match" class="btn btn-secondary">Reset Match</button>
+            <button id="save-match" class="btn btn-primary">Save Match</button>
+            <button id="export-data" class="btn btn-outline">Export Data</button>
+        </section>
+
+        <!-- Match History -->
+        <section class="match-history">
+            <h3>Match History</h3>
+            <div class="history-table">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Match</th>
+                            <th>Red Alliance</th>
+                            <th>Red Score</th>
+                            <th>Blue Alliance</th>
+                            <th>Blue Score</th>
+                            <th>Winner</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Real-time Score Display -->
+    <div class="realtime-score-display" id="realtimeScoreDisplay">
+        <div class="realtime-scores">
+            <div class="realtime-alliance red">
+                <span class="alliance-name">🔴 RED</span>
+                <span class="realtime-score" id="realtimeRedScore">0</span>
+            </div>
+            <div class="realtime-vs">VS</div>
+            <div class="realtime-alliance blue">
+                <span class="alliance-name">🔵 BLUE</span>
+                <span class="realtime-score" id="realtimeBlueScore">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="scorer-script.js"></script>
+</body>
+</html>
