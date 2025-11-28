@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTC Timer - ftcgame.org</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="timer-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../index.html">
+                    <h1>FTC Game Tools</h1>
+                    <span class="domain">ftcgame.org</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../scorer/index.html" class="nav-link">Match Scorer</a>
+                <a href="index.html" class="nav-link active">FTC Timer</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="timer-page">
+        <div class="container">
+            <h2 class="section-title" style="margin-top: 100px;">FTC Match Timer</h2>
+
+            <div class="timer-card">
+                <div class="phase-indicator" id="phase-indicator">AUTO</div>
+
+                <div class="time-display" id="time-display">00:30</div>
+
+                <div class="progress">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" id="start-btn">Start</button>
+                    <button class="btn btn-secondary" id="pause-btn" disabled>Pause</button>
+                    <button class="btn btn-secondary" id="continue-btn" disabled>Continue</button>
+                    <button class="btn" id="reset-btn">Reset</button>
+                </div>
+
+                <div class="phase-legend">
+                    <span class="legend auto">Auto 0:30</span>
+                    <span class="legend driver">Driver 2:00</span>
+                    <span class="legend endgame">Endgame 0:20</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FTC Game Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="timer-script.js"></script>
+</body>
+</html>
+
+
